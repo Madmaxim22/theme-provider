@@ -1,14 +1,15 @@
+import React, { forwardRef } from "react";
 import type { ThemeType } from "../types";
 
 type ThemeProps = { theme: ThemeType };
 
-function withTheme<P>(
-    Component: React.ComponentType<P & ThemeProps>
+function withTheme<P, R = unknown>(
+    Component: React.ComponentType<P & ThemeProps & { ref?: React.Ref<R> }>
 ) {
-    const WithTheme: React.FC<P & ThemeProps> = (props) => {
+    const WithTheme = forwardRef<R, P & ThemeProps>((props, ref) => {
         const { theme, ...restProps } = props;
-        return <Component {...(restProps as P)} theme={theme} />;
-    };
+        return <Component {...(restProps as P)} theme={theme} ref={ref} />;
+    });
 
     const wrappedName = Component.displayName || Component.name || "Component";
     WithTheme.displayName = `WithTheme(${wrappedName})`;
